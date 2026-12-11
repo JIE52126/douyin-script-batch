@@ -106,7 +106,7 @@ def parse_output(text):
     normalized = re.sub(r"[ \t]*标题\s*([123１-３])\s*[:：]\s*", r"\n标题\1：", normalized)
     normalized = re.sub(r"[ \t]*口播稿?\s*[:：]\s*", r"\n口播稿：", normalized)
     normalized = re.sub(r"[ \t]*(?:标签|话题)\s*[:：]\s*", r"\n标签：", normalized)
-    normalized = re.sub(r"(#\w+\u4e00-\u9fa5]+)\s+(?=标题\s*[123１-３])", r"\1\n", normalized)
+    normalized = re.sub(r"(#[^\s#]+)\s+(?=标题\s*[123１-３])", r"\1\n", normalized)
 
     section = None
     for raw in normalized.splitlines():
@@ -135,7 +135,6 @@ def parse_output(text):
     if not result["script"]:
         result["script"] = " ".join(l.strip() for l in text.splitlines() if l.strip())
 
-    # 标签去重并按 # 开头收口
     tags = [t for t in re.split(r"[\s,，]+", result["tags"]) if t.startswith("#")]
     deduped = []
     for t in tags:
